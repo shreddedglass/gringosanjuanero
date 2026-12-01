@@ -1,0 +1,180 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import data from '../data/excursiones.json';
+import { getLugares } from '../lib/utils';
+
+// Los lugares del sitio, para sacar la foto y el enlace de cada opción
+const lugares = await getLugares();
+const porId = new Map(lugares.map((l) => [l.id, l]));
+const PAGINA_URL: Record<string, string> = { explorar: '/donde-explorar/', hospedarse: '/donde-hospedarse/', comer: '/donde-comer/', guias: '/guias-locales/' };
+
+const pesos = (n: number) => `RD$${n.toLocaleString('en-US')}`;
+const numero = (() => { const d = (data.whatsapp || '').replace(/\D/g, ''); return d.length === 10 ? '1' + d : d; })();
+const reservar = (nivel: string, opcion: string) => {
+  if (!numero) return '/contacto/';
+  const msg = `¡Hola Chafi! Quiero reservar la excursión ${nivel}: ${opcion}. Somos __ personas y nos gustaría ir el día __.`;
+  return `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
+};
+const COLOR_CAMINATA: Record<string, string> = { 'fácil': 'campo', 'moderada': 'sol', 'larga': 'sol', 'difícil': 'barro', 'muy difícil': 'barro' };
+
+const niveles = data.niveles.map((n) => ({
+  ...n,
+  opciones: n.opciones.map((o: any) => {
+    const ls = (o.lugares ?? []).map((id: string) => porId.get(id)).filter(Boolean);
+    return {
+      ...o,
+      foto: o.foto || ls[0]?.data.foto,
+      enlaces: ls.map((l: any) => ({ nombre: l.data.nombre, href: `${PAGINA_URL[l.data.pagina]}#${l.id}` })),
+    };
+  }),
+}));
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Excursiones privadas en San Juan de la Maguana',
+  itemListElement: niveles.flatMap((n) => n.opciones.map((o) => ({ n, o }))).map(({ n, o }, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'TouristTrip',
+      name: `Excursión ${n.nombre}: ${o.nombre}`,
+      description: o.descripcion,
+      offers: { '@type': 'Offer', price: n.precio, priceCurrency: 'DOP' },
+    },
+  })),
+};
+---
+<Layout
+  title="Excursiones privadas en San Juan de la Maguana"
+  description="Excursiones privadas a saltos, ríos y presas de San Juan de la Maguana con el Gringo Sanjuanero. Medio día, día completo y expediciones, con comida incluida, para grupos de 2 a 5 personas."
+  active="excursiones"
+  jsonld={jsonld}
+>
+  <style>
+    .title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; padding-top: 40px; padding-bottom: 32px; }
+    .title-row > div { flex: 1 1 560px; display: flex; flex-direction: column; gap: 16px; }
+    .title-row h1 { font-weight: 800; font-size: clamp(46px, 6.2vw, 84px); line-height: 0.98; letter-spacing: -0.02em; }
+    .title-row h1 span { background: var(--barro); color: #fff; padding: 0 14px; border-radius: 18px; display: inline-block; transform: rotate(-2deg); }
+    .title-row .lead { max-width: 50ch; }
+    .face { width: 150px; transform: rotate(8deg); filter: drop-shadow(5px 6px 0 var(--tinta)); }
+
+    .resumen { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 24px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 3px solid var(--tinta); border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 16px; }
+    .saltar { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 56px; }
+    .saltar a { text-decoration: none; }
+
+    .nivel { padding-top: 56px; padding-bottom: 56px; border-top: 3px dashed rgba(29, 43, 34, 0.25); scroll-margin-top: 16px; }
+    .nivel-head { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: stretch; margin-bottom: 32px; }
+    .nivel-nombre { flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+    .nivel-nombre h2 { font-weight: 800; font-size: clamp(38px, 4.6vw, 60px); line-height: 1; }
+    .nivel-nombre .lema { font-size: 20px; color: var(--texto-suave); }
+    .ficha { flex: 1 1 420px; background: #fff; border: 4px solid var(--tinta); border-radius: 26px; box-shadow: 8px 8px 0 var(--tinta); padding: 24px 26px; display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; align-items: center; }
+    .precio { grid-row: span 3; display: flex; flex-direction: column; align-items: flex-start; padding: 14px 18px; border-radius: 18px; background: var(--n-claro); color: var(--n-tinta); border: 3px solid var(--tinta); transform: rotate(-2deg); }
+    .precio strong { font-family: var(--display); font-weight: 800; font-size: 38px; line-height: 1; }
+    .precio span { font-weight: 700; font-size: 14px; }
+    .dato { display: flex; flex-direction: column; font-size: 16px; line-height: 1.35; }
+    .dato b { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gris); }
+    @media (max-width: 520px) { .ficha { grid-template-columns: 1fr; } .precio { grid-row: auto; } }
+
+    .opcion { border-radius: 22px; }
+    .opcion .card-media { height: 190px; position: relative; }
+    .opcion .card-body { flex: 1; }
+    .opcion .card-title { font-size: 22px; font-weight: 800; }
+    .opcion p { font-size: 16px; line-height: 1.6; color: var(--texto-suave); }
+    .lvl { position: absolute; top: 12px; left: 12px; border: 2px solid var(--tinta); }
+    .ver { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; font-weight: 700; }
+    .ver a { color: var(--rio-tinta); }
+    .opcion .acciones { margin-top: auto; padding-top: 6px; width: 100%; }
+    .opcion .acciones .btn { width: 100%; }
+
+    .como { padding-top: 64px; padding-bottom: 88px; border-top: 3px dashed rgba(29, 43, 34, 0.25); }
+    .como h2 { font-weight: 800; font-size: clamp(32px, 4vw, 48px); margin-bottom: 28px; }
+    .pasos { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: paso; list-style: none; padding: 0; margin: 0 0 32px; }
+    .pasos li { background: #fff; border: 3px solid var(--tinta); border-radius: 22px; padding: 22px; box-shadow: 5px 5px 0 var(--tinta); display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.55; }
+    .pasos li::before { counter-increment: paso; content: counter(paso); font-family: var(--display); font-weight: 800; font-size: 24px; width: 44px; height: 44px; border-radius: 50%; background: var(--sol); border: 3px solid var(--tinta); display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+    .pasos strong { font-size: 18px; }
+  </style>
+
+  <section class="wrap title-row">
+    <div>
+      <h1>Excursiones <span>Privadas</span></h1>
+      <p class="lead">{data.intro}</p>
+    </div>
+    <img class="face" src="/images/logo.png" alt="" width="150" />
+  </section>
+
+  <section class="wrap">
+    <div class="resumen">
+      <span class="pill">👥 {data.grupo}</span>
+      <span class="pill">🍽️ Comida incluida</span>
+      <span class="pill">🧭 Yo mismo te llevo</span>
+    </div>
+    <nav class="saltar" aria-label="Tipos de excursión">
+      {niveles.map((n) => (
+        <a class="btn btn-light btn-sm" href={`#${n.nombre.toLowerCase().replace(/\s+/g, '-').normalize('NFD').replace(/[̀-ͯ]/g, '')}`}>
+          {n.nombre} · {pesos(n.precio)}
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  {niveles.map((n) => {
+    const id = n.nombre.toLowerCase().replace(/\s+/g, '-').normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return (
+      <section class="wrap nivel" id={id} style={`--n-claro: var(--${n.color}-claro, var(--sol-claro)); --n-tinta: var(--${n.color}-tinta, var(--tinta));`}>
+        <div class="nivel-head">
+          <div class="nivel-nombre">
+            <span class="eyebrow">Excursión</span>
+            <h2>{n.nombre}</h2>
+            <p class="lema">{n.lema}</p>
+          </div>
+          <div class="ficha">
+            <div class="precio"><strong>{pesos(n.precio)}</strong><span>por persona</span></div>
+            <div class="dato"><b>Salida</b>{n.salida}</div>
+            <div class="dato"><b>Duración</b>{n.duracion}</div>
+            <div class="dato"><b>Incluye</b>{n.incluye}</div>
+          </div>
+        </div>
+        <div class="grid">
+          {n.opciones.map((o) => (
+            <article class="card opcion">
+              <div class="card-media">
+                <Photo src={o.foto} alt={o.nombre} />
+                {o.caminata && <span class={`chip chip-${COLOR_CAMINATA[o.caminata.toLowerCase()] ?? 'rio'} lvl`}>Caminata: {o.caminata}</span>}
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">{o.nombre}</h3>
+                <p>{o.descripcion}</p>
+                {o.enlaces.length > 0 && (
+                  <div class="ver">
+                    {o.enlaces.map((e) => <a href={e.href}>Ver {e.nombre} <Icon name="arrow" size={14} /></a>)}
+                  </div>
+                )}
+                <div class="acciones">
+                  <a class="btn btn-primary btn-sm" href={reservar(n.nombre, o.nombre)} target={numero ? '_blank' : undefined} rel={numero ? 'noopener' : undefined}>
+                    {numero && <Icon name="whatsapp" size={18} />} Reservar esta excursión
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="wrap como">
+    <h2>¿Cómo reservo?</h2>
+    <ol class="pasos">
+      <li><strong>Elige tu excursión</strong>Medio día, día completo o expedición, y el destino que más te llame.</li>
+      <li><strong>Escríbeme</strong>Dime cuántos son (de 2 a 5 personas) y qué día les gustaría ir.</li>
+      <li><strong>Prepárate</strong>Te confirmo la fecha y te digo qué llevar. La comida va por mí.</li>
+    </ol>
+    <a class="btn btn-primary" href={numero ? `https://wa.me/${numero}?text=${encodeURIComponent('¡Hola Chafi! Tengo una pregunta sobre las excursiones.')}` : '/contacto/'} target={numero ? '_blank' : undefined} rel={numero ? 'noopener' : undefined}>
+      {numero ? <><Icon name="whatsapp" size={20} /> Pregúntame por WhatsApp</> : 'Escríbeme'}
+    </a>
+  </section>
+</Layout>

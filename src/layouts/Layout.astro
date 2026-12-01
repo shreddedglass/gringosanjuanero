@@ -7,7 +7,7 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  active?: 'inicio' | 'explorar' | 'hospedarse' | 'comer' | 'blog' | 'contacto' | 'guias';
+  active?: 'inicio' | 'explorar' | 'hospedarse' | 'comer' | 'blog' | 'contacto' | 'guias' | 'excursiones';
   type?: 'website' | 'article';
   jsonld?: object;
 }
@@ -24,6 +24,7 @@ const nav = [
 ];
 // Páginas extra que van dentro del menú "Más"
 const masNav = [
+  { key: 'excursiones', label: 'Excursiones', href: '/excursiones/' },
   { key: 'guias', label: 'Guías Locales', href: '/guias-locales/' },
 ];
 const masActivo = masNav.some((n) => n.key === active);

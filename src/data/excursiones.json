@@ -1,0 +1,94 @@
+{
+  "whatsapp": "",
+  "intro": "Excursiones privadas a los saltos, ríos y presas más lindos de San Juan, conmigo de guía. Solo tu grupo, de 2 a 5 personas, y la comida va por mí.",
+  "grupo": "Privada · de 2 a 5 personas",
+  "niveles": [
+    {
+      "nombre": "Medio Día",
+      "lema": "Un destino, sin madrugar",
+      "precio": 2000,
+      "salida": "10:00 a.m.",
+      "duracion": "Alrededor de 6 horas",
+      "incluye": "Almuerzo y refrigerio sin alcohol",
+      "color": "rio",
+      "opciones": [
+        {
+          "nombre": "Salto de Jinova",
+          "lugares": ["salto-de-jinova"],
+          "caminata": "Fácil",
+          "descripcion": "Como una hora de camino sin ninguna dificultad hasta uno de los saltos más queridos de los sanjuaneros. Perfecto si es tu primera vez en un salto o si van con gente que no camina mucho."
+        },
+        {
+          "nombre": "Salto La Cotorra",
+          "lugares": ["salto-la-cotorra"],
+          "caminata": "Moderada",
+          "descripcion": "Una hora de camino cruzando un puente y pasando por una presa abandonada, hasta un cañón con una serie de cascadas pequeñas. De mis favoritos en todo el Sur. Adentro el agua es honda, así que hay que saber nadar."
+        },
+        {
+          "nombre": "Salto de Babor Arriba",
+          "lugares": ["salto-de-babor-arriba"],
+          "caminata": "Moderada",
+          "descripcion": "Un recorrido corto, pero con tramos que cuestan un poco. Es uno de los saltos favoritos de los guías de San Juan, y cada vez está más bonito."
+        },
+        {
+          "nombre": "Cascada de Amor o Tres Corazones",
+          "lugares": ["cascada-de-amor"],
+          "caminata": "Fácil",
+          "descripcion": "Agua limpiecita que baja de la Presa de Palomino, con una cascada chula y charcos para bañarse río arriba y río abajo. El plan perfecto para disfrutar el río sin meterse en una ruta difícil."
+        }
+      ]
+    },
+    {
+      "nombre": "Día Completo",
+      "lema": "Dos o tres paradas en un día",
+      "precio": 3000,
+      "salida": "8:30 a.m.",
+      "duracion": "Alrededor de 9 horas",
+      "incluye": "Desayuno, almuerzo y refrigerio sin alcohol",
+      "color": "campo",
+      "opciones": [
+        {
+          "nombre": "Ingeñito, Presa de Sabaneta y Salto La Cotorra",
+          "lugares": ["boca-de-los-arroyos", "salto-la-cotorra"],
+          "caminata": "Moderada",
+          "descripcion": "Arrancamos con las pozas del río en Ingeñito, pasamos por la Presa de Sabaneta y terminamos con la caminata al cañón de La Cotorra. Un día bien variado: río, presa y salto."
+        },
+        {
+          "nombre": "Salto de Sosa y Salto de Jinova",
+          "lugares": ["salto-de-sosa", "salto-de-jinova"],
+          "caminata": "Fácil",
+          "descripcion": "Dos saltos en un día sin rutas complicadas. El Salto de Sosa tiene un sendero de menos de 15 minutos, y después seguimos con la caminata tranquila de una hora a Jinova."
+        }
+      ]
+    },
+    {
+      "nombre": "Expedición",
+      "lema": "Las rutas largas y salvajes",
+      "precio": 4000,
+      "salida": "8:00 a.m.",
+      "duracion": "Alrededor de 12 horas",
+      "incluye": "Desayuno, almuerzo y refrigerio sin alcohol",
+      "color": "barro",
+      "opciones": [
+        {
+          "nombre": "La Tina de Guayabal",
+          "lugares": ["la-tina-guayabal"],
+          "caminata": "Larga",
+          "descripcion": "Una ruta larga río arriba entre montañas hasta las pozas de La Tina. No hay que ser muy fitness, pero prepárate para mojarte los pies: el río se cruza docenas de veces."
+        },
+        {
+          "nombre": "Presa de Palomino",
+          "lugares": ["presa-de-palomino"],
+          "caminata": "Difícil",
+          "descripcion": "El lugar que todo sanjuanero debería conocer por lo menos una vez. La ruta es difícil, con agua honda y riscos, pero cuando ves las montañas reflejadas en la presa entiendes por qué vale la pena."
+        },
+        {
+          "nombre": "Salto San Pedro",
+          "lugares": ["salto-san-pedro"],
+          "caminata": "Muy difícil",
+          "descripcion": "La ruta más dura de todas, y no es para cualquiera. Al final, el salto cae desde lo alto entre paredes de roca cubiertas de verde. Solo para gente en buena forma y con ganas de aventura."
+        }
+      ]
+    }
+  ]
+}

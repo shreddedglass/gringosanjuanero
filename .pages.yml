@@ -187,3 +187,68 @@ content:
       - name: instagram
         label: Enlace de Instagram
         type: string
+
+  - name: excursiones
+    label: Excursiones privadas
+    type: file
+    path: src/data/excursiones.json
+    format: json
+    fields:
+      - name: whatsapp
+        label: Tu número de WhatsApp para reservas (ej. 829-555-1234)
+        type: string
+      - name: intro
+        label: Texto de introducción
+        type: text
+      - name: grupo
+        label: Tamaño del grupo
+        type: string
+      - name: niveles
+        label: Tipos de excursión
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre (ej. Medio Día)
+            type: string
+          - name: lema
+            label: Frase corta debajo del nombre
+            type: string
+          - name: precio
+            label: Precio por persona (pesos, solo el número)
+            type: number
+          - name: salida
+            label: Hora de salida
+            type: string
+          - name: duracion
+            label: Duración
+            type: string
+          - name: incluye
+            label: Qué incluye
+            type: string
+          - name: color
+            label: Color
+            type: select
+            options:
+              values: [rio, campo, barro, sol, azul]
+          - name: opciones
+            label: Destinos
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Nombre del destino
+                type: string
+              - name: lugares
+                label: Lugares del sitio (nombre del archivo sin .md, ej. salto-de-jinova)
+                type: string
+                list: true
+              - name: caminata
+                label: Nivel de caminata (Fácil, Moderada, Larga, Difícil, Muy difícil)
+                type: string
+              - name: descripcion
+                label: Descripción
+                type: text
+              - name: foto
+                label: Foto (opcional; si la dejas vacía usa la del lugar)
+                type: image
