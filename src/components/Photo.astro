@@ -1,8 +1,13 @@
 ---
 import Icon from './Icon.astro';
-interface Props { src?: string; alt: string; tone?: string; label?: string; eager?: boolean }
-const { src, alt, tone = 'explorar', label = 'Foto próximamente', eager = false } = Astro.props;
+import { fotoChica } from '../lib/utils';
+// grande: usa la foto original (para fotos que salen a lo ancho de la pantalla)
+interface Props { src?: string; alt: string; tone?: string; label?: string; eager?: boolean; grande?: boolean }
+const { src, alt, tone = 'explorar', label = 'Foto próximamente', eager = false, grande = false } = Astro.props;
+const chica = fotoChica(src);
+const srcFinal = grande ? src : (chica ?? src);
+const srcset = grande && chica ? `${chica} 640w, ${src} 1200w` : undefined;
 ---
 {src
-  ? <img class="cover" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ? <img class="cover" src={srcFinal} srcset={srcset} sizes={srcset ? '(max-width: 640px) 100vw, 1200px' : undefined} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   : <div class={`ph ph-${tone} cover`} role="img" aria-label={alt}><Icon name="photo" size={36} /><span>{label}</span></div>}

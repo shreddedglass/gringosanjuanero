@@ -15,3 +15,7 @@ Cada vez que guardas, Cloudflare Pages reconstruye el sitio en 1–2 minutos.
 - `npm run build` genera el sitio en `dist/`
 - Cloudflare Pages: comando de build `npm run build`, carpeta de salida `dist`
 - Al conectar el dominio, cambia `site` en `astro.config.mjs`.
+
+## Fotos y videos (velocidad)
+- Antes de cada build, `scripts/optimizar-fotos.mjs` crea una copia WebP de 640px de cada foto (en `public/_opt/`, no se sube a GitHub). Las tarjetas usan esa copia; las ventanas grandes usan la original.
+- Videos de lugares: comprimir antes de subir (H.264, `-crf 28 -maxrate 2M -movflags +faststart`) y guardar al lado una portada `.jpg` con el mismo nombre. Con portada, el video no descarga nada hasta que le den play.

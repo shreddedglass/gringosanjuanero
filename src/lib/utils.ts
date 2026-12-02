@@ -45,3 +45,19 @@ export function mapsEmbed(ubicacion?: string) {
 export function slugify(s: string) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
+
+// Versión liviana (WebP de 640px) de una foto, creada por scripts/optimizar-fotos.mjs.
+// Si no existe, devuelve undefined y se usa la foto original.
+import { existsSync } from 'node:fs';
+export function fotoChica(src?: string) {
+  if (!src || !/^\/(images|video)\/.+\.(jpe?g|png)$/i.test(src)) return undefined;
+  const p = '/_opt' + src.replace(/\.[^.]+$/, '-640.webp');
+  return existsSync('public' + p) ? p : undefined;
+}
+
+// Imagen de portada de un video (mismo nombre, .jpg) si existe.
+export function posterDe(src?: string) {
+  if (!src || !/\.(mp4|webm|mov)$/i.test(src)) return undefined;
+  const p = src.replace(/\.[^.]+$/, '.jpg');
+  return existsSync('public' + p) ? (fotoChica(p) ?? p) : undefined;
+}

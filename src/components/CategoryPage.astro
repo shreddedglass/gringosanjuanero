@@ -7,7 +7,7 @@ import TikTok from './TikTok.astro';
 import Icon from './Icon.astro';
 import NegocioForm from './NegocioForm.astro';
 import site from '../data/site.json';
-import { getLugares, getPosts, mapsLink, mapsEmbed, PAGINA_A_ETIQUETA, NOMBRE_ETIQUETA } from '../lib/utils';
+import { getLugares, getPosts, mapsLink, mapsEmbed, fotoChica, posterDe, PAGINA_A_ETIQUETA, NOMBRE_ETIQUETA } from '../lib/utils';
 
 interface Props {
   pagina: 'explorar' | 'hospedarse' | 'comer' | 'guias';
@@ -274,8 +274,10 @@ const jsonld = {
                 {slides.map((src, i) => (
                   <div class="c-slide">
                     {/\.(mp4|webm|mov)$/i.test(src)
-                      ? <video src={`${src}#t=0.1`} controls playsinline preload="metadata" />
-                      : <img src={src} alt={`${l.data.nombre}, foto ${i + 1} de ${slides.length}`} loading="lazy" decoding="async" />}
+                      ? (posterDe(src)
+                        ? <video src={src} poster={posterDe(src)} controls playsinline preload="none" />
+                        : <video src={`${src}#t=0.1`} controls playsinline preload="metadata" />)
+                      : <img src={src} srcset={fotoChica(src) ? `${fotoChica(src)} 640w, ${src} 1200w` : undefined} sizes="(max-width: 640px) 100vw, 940px" alt={`${l.data.nombre}, foto ${i + 1} de ${slides.length}`} loading="lazy" decoding="async" />}
                   </div>
                 ))}
               </div>
@@ -287,7 +289,7 @@ const jsonld = {
           );
         })()}
         <div class="d-media" hidden={[l.data.foto, ...l.data.galeria].filter(Boolean).length >= 2}>
-          <Photo src={l.data.foto} alt={l.data.nombre} tone={pagina} />
+          <Photo src={l.data.foto} alt={l.data.nombre} tone={pagina} grande />
           <form method="dialog"><button class="d-close" aria-label="Cerrar"><Icon name="close" size={20} /></button></form>
         </div>
         <div class="d-body">
